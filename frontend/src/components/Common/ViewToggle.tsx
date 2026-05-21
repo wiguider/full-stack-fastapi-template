@@ -12,7 +12,7 @@ interface ViewToggleProps {
 
 export function ViewToggle({ value, onChange }: ViewToggleProps) {
   return (
-    <ButtonGroup>
+    <ButtonGroup aria-label="View mode">
       <Button
         variant={value === "table" ? "default" : "outline"}
         size="icon"

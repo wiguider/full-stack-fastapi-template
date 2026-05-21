@@ -29,9 +29,8 @@ export const Route = createFileRoute("/_layout/items")({
   }),
 })
 
-function ItemsTableContent() {
+function ItemsTableContent({ view }: { view: ViewMode }) {
   const { data: items } = useSuspenseQuery(getItemsQueryOptions())
-  const [view, setView] = useState<ViewMode>("table")
 
   if (items.data.length === 0) {
     return (
@@ -45,29 +44,24 @@ function ItemsTableContent() {
     )
   }
 
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex justify-end">
-        <ViewToggle value={view} onChange={setView} />
-      </div>
-      {view === "table" ? (
-        <DataTable columns={columns} data={items.data} />
-      ) : (
-        <ItemsCardGrid data={items.data} />
-      )}
-    </div>
+  return view === "table" ? (
+    <DataTable columns={columns} data={items.data} />
+  ) : (
+    <ItemsCardGrid data={items.data} />
   )
 }
 
-function ItemsTable() {
+function ItemsTable({ view }: { view: ViewMode }) {
   return (
     <Suspense fallback={<PendingItems />}>
-      <ItemsTableContent />
+      <ItemsTableContent view={view} />
     </Suspense>
   )
 }
 
 function Items() {
+  const [view, setView] = useState<ViewMode>("table")
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
@@ -75,9 +69,12 @@ function Items() {
           <h1 className="text-2xl font-bold tracking-tight">Items</h1>
           <p className="text-muted-foreground">Create and manage your items</p>
         </div>
-        <AddItem />
+        <div className="flex items-center gap-2">
+          <ViewToggle value={view} onChange={setView} />
+          <AddItem />
+        </div>
       </div>
-      <ItemsTable />
+      <ItemsTable view={view} />
     </div>
   )
 }
