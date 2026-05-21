@@ -29,6 +29,22 @@ export const Route = createFileRoute("/_layout/items")({
   }),
 })
 
+function ItemsViewToggle({
+  view,
+  onChange,
+}: {
+  view: ViewMode
+  onChange: (value: ViewMode) => void
+}) {
+  const { data: items } = useSuspenseQuery(getItemsQueryOptions())
+
+  if (items.data.length === 0) {
+    return null
+  }
+
+  return <ViewToggle value={view} onChange={onChange} />
+}
+
 function ItemsTableContent({ view }: { view: ViewMode }) {
   const { data: items } = useSuspenseQuery(getItemsQueryOptions())
 
@@ -70,7 +86,9 @@ function Items() {
           <p className="text-muted-foreground">Create and manage your items</p>
         </div>
         <div className="flex items-center gap-2">
-          <ViewToggle value={view} onChange={setView} />
+          <Suspense fallback={null}>
+            <ItemsViewToggle view={view} onChange={setView} />
+          </Suspense>
           <AddItem />
         </div>
       </div>
