@@ -18,7 +18,7 @@ interface ItemCardProps {
 export function ItemCard({ item }: ItemCardProps) {
   return (
     <li>
-      <Card className="gap-3">
+      <Card className="gap-3 h-full">
         <CardHeader>
           <CardTitle className="truncate" title={item.title}>
             {item.title}
