@@ -1,12 +1,14 @@
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { Search } from "lucide-react"
-import { Suspense } from "react"
+import { Suspense, useState } from "react"
 
 import { ItemsService } from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
+import { type ViewMode, ViewToggle } from "@/components/Common/ViewToggle"
 import AddItem from "@/components/Items/AddItem"
 import { columns } from "@/components/Items/columns"
+import { ItemsCardGrid } from "@/components/Items/ItemsCardGrid"
 import PendingItems from "@/components/Pending/PendingItems"
 
 function getItemsQueryOptions() {
@@ -29,6 +31,7 @@ export const Route = createFileRoute("/_layout/items")({
 
 function ItemsTableContent() {
   const { data: items } = useSuspenseQuery(getItemsQueryOptions())
+  const [view, setView] = useState<ViewMode>("table")
 
   if (items.data.length === 0) {
     return (
@@ -42,7 +45,18 @@ function ItemsTableContent() {
     )
   }
 
-  return <DataTable columns={columns} data={items.data} />
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <ViewToggle value={view} onChange={setView} />
+      </div>
+      {view === "table" ? (
+        <DataTable columns={columns} data={items.data} />
+      ) : (
+        <ItemsCardGrid data={items.data} />
+      )}
+    </div>
+  )
 }
 
 function ItemsTable() {
