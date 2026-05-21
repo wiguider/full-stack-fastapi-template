@@ -1,12 +1,14 @@
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { Search } from "lucide-react"
-import { Suspense } from "react"
+import { Suspense, useState } from "react"
 
 import { ItemsService } from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
+import { type ViewMode, ViewToggle } from "@/components/Common/ViewToggle"
 import AddItem from "@/components/Items/AddItem"
 import { columns } from "@/components/Items/columns"
+import { ItemsCardGrid } from "@/components/Items/ItemsCardGrid"
 import PendingItems from "@/components/Pending/PendingItems"
 
 function getItemsQueryOptions() {
@@ -27,7 +29,23 @@ export const Route = createFileRoute("/_layout/items")({
   }),
 })
 
-function ItemsTableContent() {
+function ItemsViewToggle({
+  view,
+  onChange,
+}: {
+  view: ViewMode
+  onChange: (value: ViewMode) => void
+}) {
+  const { data: items } = useSuspenseQuery(getItemsQueryOptions())
+
+  if (items.data.length === 0) {
+    return null
+  }
+
+  return <ViewToggle value={view} onChange={onChange} />
+}
+
+function ItemsTableContent({ view }: { view: ViewMode }) {
   const { data: items } = useSuspenseQuery(getItemsQueryOptions())
 
   if (items.data.length === 0) {
@@ -42,18 +60,24 @@ function ItemsTableContent() {
     )
   }
 
-  return <DataTable columns={columns} data={items.data} />
+  return view === "table" ? (
+    <DataTable columns={columns} data={items.data} />
+  ) : (
+    <ItemsCardGrid data={items.data} />
+  )
 }
 
-function ItemsTable() {
+function ItemsTable({ view }: { view: ViewMode }) {
   return (
     <Suspense fallback={<PendingItems />}>
-      <ItemsTableContent />
+      <ItemsTableContent view={view} />
     </Suspense>
   )
 }
 
 function Items() {
+  const [view, setView] = useState<ViewMode>("table")
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
@@ -61,9 +85,14 @@ function Items() {
           <h1 className="text-2xl font-bold tracking-tight">Items</h1>
           <p className="text-muted-foreground">Create and manage your items</p>
         </div>
-        <AddItem />
+        <div className="flex items-center gap-2">
+          <Suspense fallback={null}>
+            <ItemsViewToggle view={view} onChange={setView} />
+          </Suspense>
+          <AddItem />
+        </div>
       </div>
-      <ItemsTable />
+      <ItemsTable view={view} />
     </div>
   )
 }
