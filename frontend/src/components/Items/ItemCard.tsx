@@ -17,28 +17,30 @@ interface ItemCardProps {
 
 export function ItemCard({ item }: ItemCardProps) {
   return (
-    <Card className="gap-3">
-      <CardHeader>
-        <CardTitle className="truncate" title={item.title}>
-          {item.title}
-        </CardTitle>
-        <CardAction>
-          <ItemActionsMenu item={item} />
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex-1">
-        <p
-          className={cn(
-            "text-sm text-muted-foreground line-clamp-3",
-            !item.description && "italic",
-          )}
-        >
-          {item.description || "No description"}
-        </p>
-      </CardContent>
-      <CardFooter>
-        <CopyId id={item.id} />
-      </CardFooter>
-    </Card>
+    <li>
+      <Card className="gap-3">
+        <CardHeader>
+          <CardTitle className="truncate" title={item.title}>
+            {item.title}
+          </CardTitle>
+          <CardAction>
+            <ItemActionsMenu item={item} />
+          </CardAction>
+        </CardHeader>
+        <CardContent className="flex-1">
+          <p
+            className={cn(
+              "text-sm text-muted-foreground line-clamp-3",
+              !item.description && "italic",
+            )}
+          >
+            {item.description || "No description"}
+          </p>
+        </CardContent>
+        <CardFooter>
+          <CopyId id={item.id} />
+        </CardFooter>
+      </Card>
+    </li>
   )
 }
