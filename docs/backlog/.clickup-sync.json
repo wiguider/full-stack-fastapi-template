@@ -4,20 +4,20 @@
     "clickup_url": "https://app.clickup.com/t/86c9xf7a4",
     "last_synced": "2026-05-21T00:00:00Z",
     "content_hash": "e3e0dd906c9f80502221f5df7d7aa483",
-    "status": "in progress"
+    "status": "in review"
   },
   "US-002": {
     "clickup_task_id": "86c9xf7bg",
     "clickup_url": "https://app.clickup.com/t/86c9xf7bg",
     "last_synced": "2026-05-21T00:00:00Z",
     "content_hash": "8676669cf014b63e3d20271a97849c5b",
-    "status": "in progress"
+    "status": "in review"
   },
   "US-003": {
     "clickup_task_id": "86c9xf7ch",
     "clickup_url": "https://app.clickup.com/t/86c9xf7ch",
     "last_synced": "2026-05-21T00:00:00Z",
     "content_hash": "efbc7ceda99058dbba89df6f8f89a42e",
-    "status": "in progress"
+    "status": "in review"
   }
 }
