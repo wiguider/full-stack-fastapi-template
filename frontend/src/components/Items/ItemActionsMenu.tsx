@@ -24,7 +24,7 @@ export const ItemActionsMenu = ({ item }: ItemActionsMenuProps) => {
         <Button
           variant="ghost"
           size="icon"
-          aria-label={`Actions for ${item.title}`}
+          aria-label={`Actions for ${item.title.trim()}`}
         >
           <EllipsisVertical />
         </Button>
